@@ -1,0 +1,37 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Team {
+  id      String  @id @default(cuid())
+  league  String
+  name    String
+  abbrev  String
+}
+
+model Player {
+  id      String  @id @default(cuid())
+  name    String
+  team    String
+  position String
+}
+
+model Event {
+  id        String @id @default(cuid())
+  league    String
+  homeTeam  String
+  awayTeam  String
+  startTime DateTime
+}
+
+model PayoutTable {
+  id     String @id @default(cuid())
+  book   String
+  type   String // sportsbook|prizepicks|underdog|kalshi
+  data   Json
+}
